@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import React, { useMemo } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 function Technologies() {
+    const shouldReduceMotion = useReducedMotion();
     const imagesData = [
         { src: '/html.png', alt: 'HTML' },
         { src: '/css.png', alt: 'CSS' },
@@ -39,6 +40,28 @@ function Technologies() {
 
     const revealEase = [0.22, 1, 0.36, 1];
     const hoverEase = [0.25, 1, 0.5, 1];
+    const cardContainerVariants = {
+        hidden: {},
+        visible: {
+            transition: {
+                delayChildren: shouldReduceMotion ? 0 : 0.08,
+                staggerChildren: shouldReduceMotion ? 0 : 0.04,
+            },
+        },
+    };
+    const cardVariants = {
+        hidden: shouldReduceMotion
+            ? { opacity: 1 }
+            : { opacity: 0, y: 14 },
+        visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+                duration: shouldReduceMotion ? 0 : 0.42,
+                ease: revealEase,
+            },
+        },
+    };
 
     return (
         <section className='technologies_section' id='Technologies'>
@@ -87,21 +110,20 @@ function Technologies() {
                 </div>
             </div>
 
-            <article className='technologies-wrapper'>
+            <motion.article
+                className='technologies-wrapper'
+                variants={cardContainerVariants}
+                initial='hidden'
+                whileInView='visible'
+                viewport={{ once: true, amount: 0.1 }}
+            >
                 {imagesData.map(({ src, alt }, index) => (
                     <motion.div
                         key={index}
                         className='tech-card'
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-125px' }}
-                        transition={{
-                            duration: 0.62,
-                            delay: index * 0.0725,
-                            ease: revealEase,
-                        }}
+                        variants={cardVariants}
                         whileHover={{
-                            y: -6,
+                            y: shouldReduceMotion ? 0 : -6,
                             backgroundColor: 'rgba(40, 40, 40, 1)',
                             transition: {
                                 duration: 0.34,
@@ -109,7 +131,7 @@ function Technologies() {
                             },
                         }}
                         whileTap={{
-                            y: -3,
+                            y: shouldReduceMotion ? 0 : -3,
                             transition: {
                                 duration: 0.18,
                                 ease: [0.4, 0, 0.2, 1],
@@ -126,7 +148,7 @@ function Technologies() {
                         />
                     </motion.div>
                 ))}
-            </article>
+            </motion.article>
         </section>
     );
 }

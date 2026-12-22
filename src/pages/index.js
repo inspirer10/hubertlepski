@@ -67,22 +67,19 @@ export default function Home() {
                     <Introduction />
 
                     <ProjectSlider />
-                    <div ref={refs.aboutRef}>
-                        <About />
-                    </div>
-                    <RecentPhotos />
-                    <div ref={refs.techRef}>
-                        <Technologies />
-                    </div>
-
-                    {/* <TestComponent />  */}
-
                     <div ref={refs.projectsRef}>
                         <Projects />
                     </div>
                     <div ref={refs.experienceRef}>
                         <Experience />
                     </div>
+                    <div ref={refs.techRef}>
+                        <Technologies />
+                    </div>
+                    <div ref={refs.aboutRef}>
+                        <About />
+                    </div>
+                    <RecentPhotos />
                     <div ref={refs.contactRef}>
                         <Contact />
                     </div>

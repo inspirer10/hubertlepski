@@ -1,92 +1,66 @@
-import { useEffect, useRef, useState } from 'react';
-import { useInView } from 'react-intersection-observer';
+﻿import { useEffect, useRef, useState } from 'react';
 
 function SectionsObserver({ children }) {
-    //HANDLE NAVIGATION LINK - UNDERLINE
-    const [activeSection, setActiveSection] = useState('home');
-    const [scrollDirection, setScrollDirection] = useState('down');
-    const lastScrollY = useRef(0);
+    const [activeSection, setActiveSection] = useState(null);
+    const projectsRef = useRef(null);
+    const experienceRef = useRef(null);
+    const techRef = useRef(null);
+    const aboutRef = useRef(null);
+    const contactRef = useRef(null);
 
     useEffect(() => {
-        const handleScroll = () => {
-            const currentScrollY = window.scrollY;
-            setScrollDirection(
-                currentScrollY > lastScrollY.current ? 'down' : 'up'
+        const sections = [
+            ['Projects', projectsRef],
+            ['Experience', experienceRef],
+            ['Technologies', techRef],
+            ['About', aboutRef],
+            ['Contact', contactRef],
+        ];
+        let frameId = null;
+
+        const updateActiveSection = () => {
+            frameId = null;
+            const activationLine = window.innerHeight * 0.35;
+            let nextActiveSection = null;
+
+            for (const [sectionName, sectionRef] of sections) {
+                if (
+                    sectionRef.current &&
+                    sectionRef.current.getBoundingClientRect().top <=
+                        activationLine
+                ) {
+                    nextActiveSection = sectionName;
+                }
+            }
+
+            setActiveSection((currentSection) =>
+                currentSection === nextActiveSection
+                    ? currentSection
+                    : nextActiveSection
             );
-            lastScrollY.current = currentScrollY;
         };
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
+        const scheduleUpdate = () => {
+            if (frameId === null) {
+                frameId = window.requestAnimationFrame(updateActiveSection);
+            }
+        };
+
+        scheduleUpdate();
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+
+        return () => {
+            window.removeEventListener('scroll', scheduleUpdate);
+            window.removeEventListener('resize', scheduleUpdate);
+            if (frameId !== null) {
+                window.cancelAnimationFrame(frameId);
+            }
+        };
     }, []);
-
-    const getThreshold = (sectionName) => {
-        const thresholds = {
-            // SCROLL - w dół : w górę
-            // Home: scrollDirection === 'down' ? 0.33 : 0.2,
-            About: scrollDirection === 'down' ? 0.6 : 0.175,
-            Technologies: scrollDirection === 'down' ? 0.66 : 0.3,
-            Projects: scrollDirection === 'down' ? 0.2 : 0.15,
-            Experience: scrollDirection === 'down' ? 0.66 : 0.2,
-            Contact: scrollDirection === 'down' ? 0.66 : 0.3,
-        };
-
-        return thresholds[sectionName];
-    };
-
-    // const { ref: homeRef, inView: homeInView } = useInView({
-    //    threshold: getThreshold('Home'),
-    //     delay: 50,
-    // });
-
-    const { ref: aboutRef, inView: aboutInView } = useInView({
-        threshold: getThreshold('About'),
-        delay: 50,
-    });
-
-    const { ref: techRef, inView: techInView } = useInView({
-        threshold: getThreshold('Technologies'),
-        delay: 50,
-    });
-
-    const { ref: projectsRef, inView: projectsInView } = useInView({
-        threshold: getThreshold('Projects'),
-        delay: 50,
-    });
-
-    const { ref: experienceRef, inView: experienceInView } = useInView({
-        threshold: getThreshold('Experience'),
-        delay: 50,
-    });
-
-    const { ref: contactRef, inView: contactInView } = useInView({
-        threshold: getThreshold('Contact'),
-        delay: 50,
-    });
-
-    useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            // if (homeInView) setActiveSection('Home');
-            if (aboutInView) setActiveSection('About');
-            if (techInView) setActiveSection('Technologies');
-            if (projectsInView) setActiveSection('Projects');
-            if (experienceInView) setActiveSection('Experience');
-            if (contactInView) setActiveSection('Contact');
-        }, 50);
-
-        return () => clearTimeout(timeoutId);
-    }, [
-        // homeInView,
-        aboutInView,
-        techInView,
-        projectsInView,
-        experienceInView,
-        contactInView,
-    ]);
 
     return children({
         refs: {
-            //   homeRef,
             aboutRef,
             techRef,
             projectsRef,
@@ -94,7 +68,6 @@ function SectionsObserver({ children }) {
             contactRef,
         },
         activeSection,
-        scrollDirection,
     });
 }
 

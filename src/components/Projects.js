@@ -6,7 +6,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 function Projects() {
-    //projekty - tablia obiektów
+    const [modal, setModal] = useState({
+        active: false,
+        index: 0,
+        currentElement: '',
+    });
+
+    //projekty - tablica obiektów
     const projectsData = [
         {
             name: 'MUSTHAVE Webstore',
@@ -15,6 +21,17 @@ function Projects() {
             src: 'webstoreScroll.jpg',
             url: 'https://musthave.vercel.app/',
             id: 1,
+            role: 'Design & Development',
+        },
+
+        {
+            name: 'Akwedukt Association',
+            icon: '🌊',
+            color: 'linear-gradient(to top, #103770 12.5%, #006151)',
+            src: 'akwedukt.jpg',
+            url: 'https://akwedukt.org.pl/',
+            id: 276, 
+            role: 'Development',
         },
 
         {
@@ -23,7 +40,8 @@ function Projects() {
             color: 'linear-gradient(to left bottom, #3C7748 45%, #E94816)',
             src: 'siemanko.png',
             url: 'https://siemanko-six.vercel.app/',
-            id: 2,
+            id: 2, 
+            role: 'Development',
         },
 
         {
@@ -33,6 +51,7 @@ function Projects() {
             src: 'seo-saas.png',
             url: 'https://seo-saas-company.vercel.app/',
             id: 3,
+            role: 'Design & Development',
         },
 
         {
@@ -41,7 +60,8 @@ function Projects() {
             color: 'linear-gradient(to right bottom, rgb(96, 229, 80), rgb(11, 11, 11))',
             src: 'xyntiumSCroll.png',
             url: 'https://xyntium-finances.vercel.app/',
-            id: 4,
+            id: 4,  
+            role: 'Design & Development',
         },
 
         {
@@ -51,6 +71,7 @@ function Projects() {
             src: 'coDrive.png',
             url: 'https://co-drive-hl.vercel.app/',
             id: 100,
+            role: 'Design & Development',
         },
 
         {
@@ -60,6 +81,7 @@ function Projects() {
             src: 'englishTutor3.png',
             url: 'https://julia-grzesiek.vercel.app/',
             id: 5,
+            role: 'Design & Development',
         },
 
         {
@@ -69,6 +91,7 @@ function Projects() {
             src: 'foodMaster.png',
             url: 'https://food-master-hl.vercel.app/',
             id: 6,
+            role: 'Design & Development',
         },
 
         {
@@ -78,6 +101,7 @@ function Projects() {
             src: 'saas-companyScroll.png',
             url: 'https://saas-company.vercel.app/',
             id: 7,
+            role: 'Design & Development',
         },
 
         {
@@ -87,6 +111,7 @@ function Projects() {
             src: 'rentManager.png',
             url: 'https://rent-manager-hl.vercel.app/',
             id: 8,
+            role: 'Design & Development',
         },
 
         {
@@ -96,6 +121,7 @@ function Projects() {
             src: 'prototypeVehicleScroll.jpg',
             url: 'https://inspirer10.github.io/prototype-vehicle/',
             id: 9,
+            role: 'Design & Development',
         },
 
         {
@@ -105,6 +131,7 @@ function Projects() {
             src: 'tuscanyScroll.jpg',
             url: 'https://inspirer10.github.io/tuscany/',
             id: 10,
+            role: 'Design & Development',
         },
 
         {
@@ -114,6 +141,7 @@ function Projects() {
             src: 'expirationReminderScroll.png',
             url: 'https://inspirer10.github.io/expiration-reminder/',
             id: 11,
+            role: 'Design & Development',
         },
 
         {
@@ -123,6 +151,7 @@ function Projects() {
             src: 'subscriptionsTrackerScroll.png',
             url: 'https://inspirer10.github.io/subscriptions-tracker',
             id: 12,
+            role: 'Design & Development',
         },
 
         {
@@ -132,6 +161,7 @@ function Projects() {
             src: 'sushiScroll.jpg',
             url: 'https://inspirer10.github.io/sushi-page/',
             id: 13,
+            role: 'Design & Development',
         },
 
         {
@@ -141,6 +171,7 @@ function Projects() {
             src: 'astraNFTScroll.jpg',
             url: 'https://astra-nft-sigma.vercel.app/',
             id: 14,
+            role: 'Design & Development',
         },
 
         {
@@ -150,6 +181,7 @@ function Projects() {
             src: 'astraCrypto-scroll.png',
             url: 'https://astra-crypto.vercel.app/',
             id: 15,
+            role: 'Design & Development',
         },
 
         {
@@ -159,8 +191,9 @@ function Projects() {
             src: 'clinifyScroll.jpg',
             url: 'https://clinify-inspirer10.vercel.app/',
             id: 16,
+            role: 'Design & Development',
         },
-
+        /*
         {
             name: 'Home Store',
             icon: '🛋️',
@@ -169,7 +202,7 @@ function Projects() {
             url: 'https://inspirer10.github.io/my-home/',
             id: 17,
         },
-
+        
         {
             name: 'Kanban Board',
             icon: '📋',
@@ -179,7 +212,7 @@ function Projects() {
             id: 18,
         },
 
-        /*
+
         {
             name: 'Volcanic Wonder',
             icon: '🌋',
@@ -188,7 +221,7 @@ function Projects() {
             url: 'https://volcanic-wonder.vercel.app/',
             id: 19,
         },
-        */
+
 
         {
             name: 'Weather App',
@@ -197,7 +230,7 @@ function Projects() {
             src: 'weatherApp.jpg',
             url: 'https://inspirer10.github.io/weather-app/',
             id: 20,
-        },
+        },  */
 
         {
             name: 'Cars Rental',
@@ -206,8 +239,9 @@ function Projects() {
             src: 'cars-rentalScroll.jpg',
             url: 'https://cars-rental-inspirer10.vercel.app/',
             id: 21,
+            role: 'Design & Development',
         },
-
+        /*
         {
             name: 'Fast Food',
             icon: '🍔',
@@ -226,7 +260,7 @@ function Projects() {
             id: 23,
         },
 
-        /* {
+        {
             name: 'Pizza Restaurant',
             icon: '🍕',
             color: 'linear-gradient(to right top, #ff0000, #ffee00)',
@@ -242,7 +276,7 @@ function Projects() {
             src: 'marle-scroll.png',
             url: 'https://inspirer10.github.io/marledipawele/',
             id: 25,
-        }, */
+        },
 
         {
             name: 'Feed India',
@@ -252,7 +286,7 @@ function Projects() {
             url: 'https://inspirer10.github.io/feed-india/',
             id: 26,
         },
-        /*
+
         {
             name: 'Tic Tac Toe',
             icon: '🎲',
@@ -272,11 +306,34 @@ function Projects() {
         },*/
     ];
 
-    const [modal, setModal] = useState({
-        active: false,
-        index: 0,
-        currentElement: '',
-    });
+    //wyrożnione 4 projekty - tablica obiektów
+    const spotlightProjects = [
+        {
+            id: 'musthave-webstore',
+            title: 'MUSTHAVE Webstore',
+            thumbnail: '/projects/thumbnails/musthave2-thumbnail.png',
+        },
+        // {
+        //     id: 'english-tutor',
+        //     title: 'English Tutor',
+        //     thumbnail: '/projects/thumbnails/englishTutor-thumbnail.png',
+        // },
+        {
+            id: 'xyntium-finances',
+            title: 'Xyntium Finances',
+            thumbnail: '/projects/thumbnails/xyntium3.png',
+        },
+        {
+            id: 'seo-saas-company',
+            title: 'SEO SaaS Company',
+            thumbnail: '/projects/thumbnails/seo-saas-thumbnail.png',
+        },
+        {
+            id: 'codrive',
+            title: 'CoDrive',
+            thumbnail: '/projects/thumbnails/coDrive-thumbnail.png',
+        },
+    ];
 
     const revealEase = [0.22, 1, 0.36, 1];
 
@@ -309,76 +366,20 @@ function Projects() {
             </motion.p>
 
             <div className='projects-spotlight-container'>
-                <div className='project-card'>
-                    <div className='image-wrapper'>
-                        <Image
-                            //src={'/slider/musthave2.jpg'}
-                            src={'/projects/thumbnails/musthave2-thumbnail.png'}
-                            height={600}
-                            width={600}
-                            quality={100}
-                            alt='project spotlight thumbnail'
-                        />
+                {spotlightProjects.map(({ id, title, thumbnail }) => (
+                    <div className='project-card' key={id}>
+                        <div className='image-wrapper'>
+                            <Image
+                                src={thumbnail}
+                                height={600}
+                                width={600}
+                                quality={100}
+                                alt={`${title} spotlight thumbnail`}
+                            />
+                        </div>
+                        <p>{title}</p>
                     </div>
-                    <p>MUSTHAVE Webstore</p>
-                </div>
-
-                {/*
-                <div className='project-card'>
-                    <div className='image-wrapper'>
-                        <Image
-                            src={
-                                '/projects/thumbnails/englishTutor-thumbnail.png'
-                            }
-                            height={600}
-                            width={600}
-                            quality={100}
-                            alt='project spotlight thumbnail'
-                        />
-                    </div>
-                    <p>English Tutor</p>
-                </div> */}
-
-                <div className='project-card'>
-                    <div className='image-wrapper'>
-                        <Image
-                            src={'/projects/thumbnails/xyntium3.png'}
-                            height={600}
-                            width={600}
-                            quality={100}
-                            alt='project spotlight thumbnail'
-                        />
-                    </div>
-                    <p>Xyntium Finances</p>
-                </div>
-
-                <div className='project-card'>
-                    <div className='image-wrapper'>
-                        <Image
-                            src={'/projects/thumbnails/seo-saas-thumbnail.png'}
-                            height={600}
-                            width={600}
-                            quality={100}
-                            alt='project spotlight thumbnail'
-                        />
-                    </div>
-                    <p>SEO SaaS Company</p>
-                </div>
-
-                <div className='project-card'>
-                    <div className='image-wrapper'>
-                        <Image
-                            src={
-                                '/projects/thumbnails/food-master-thumbnail.png'
-                            }
-                            height={600}
-                            width={600}
-                            quality={100}
-                            alt='project spotlight thumbnail'
-                        />
-                    </div>
-                    <p>Food Master</p>
-                </div>
+                ))}
             </div>
 
             <article className='projects-gallery'>

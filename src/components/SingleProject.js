@@ -1,7 +1,7 @@
 import React from 'react';
 
 function SingleProject({ project, index, setModal }) {
-    const { name, icon, id } = project;
+    const { name, icon, id, role } = project;
 
     return (
         <div
@@ -18,7 +18,7 @@ function SingleProject({ project, index, setModal }) {
                 <h3>{name}</h3>
             </div>
 
-            <p>Design & Development</p>
+            <p>{role || 'Design & Development'}</p>
         </div>
     );
 }

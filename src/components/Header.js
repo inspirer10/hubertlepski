@@ -6,11 +6,10 @@ function Navbar({ activeSection }) {
     const [isHeaderHovered, setIsHeaderHovered] = useState(false);
 
     const linksData = [
-        //   { name: 'Home' },
-        { name: 'About' },
-        { name: 'Technologies' },
         { name: 'Projects' },
         { name: 'Experience' },
+        { name: 'Technologies' },
+        { name: 'About' },
         { name: 'Contact' },
     ];
 

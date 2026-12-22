@@ -52,6 +52,17 @@ function Experience() {
 
     const revealEase = [0.22, 1, 0.36, 1];
     const hoverEase = [0.25, 1, 0.5, 1];
+    const rowShiftVariants = {
+        rest: { x: 0 },
+        hover: {
+            x: 10,
+            transition: { duration: 0.38, ease: hoverEase },
+        },
+        tap: {
+            x: 5,
+            transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] },
+        },
+    };
 
     return (
         <section className='experience_section' id='Experience'>
@@ -101,61 +112,63 @@ function Experience() {
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.2 }}
-                            whileHover={{
-                                x: 10,
-                                transition: {
-                                    duration: 0.38,
-                                    ease: hoverEase,
-                                },
-                            }}
-                            whileTap={{
-                                x: 5,
-                                transition: {
-                                    duration: 0.2,
-                                    ease: [0.4, 0, 0.2, 1],
-                                },
-                            }}
                             transition={{
                                 duration: 0.62,
                                 delay: index * 0.115,
                                 ease: revealEase,
                             }}
                         >
-                            <p className='time'>{time}</p>
-                            <p className='job-title'>{jobTitle}</p>
-                            <p className='company-name'>{company}</p>
-                            {certificate && (
-                                <motion.a
-                                    className='download_button'
-                                    href={href}
-                                    download={fileName}
-                                    target='_blank'
-                                    rel='noopener noreferrer'
-                                    onMouseEnter={() =>
-                                        setIsHeaderHovered(true)
-                                    }
-                                    onMouseLeave={() =>
-                                        setIsHeaderHovered(false)
-                                    }
-                                    onFocus={() => setIsHeaderHovered(true)}
-                                    onBlur={() => setIsHeaderHovered(false)}
-                                    whileHover={{ x: 2 }}
-                                    whileTap={{ scale: 0.975 }}
-                                    transition={{
-                                        duration: 0.26,
-                                        ease: hoverEase,
-                                    }}
+                            <motion.div
+                                className='experience-hover-area'
+                                initial='rest'
+                                whileHover='hover'
+                                whileTap='tap'
+                            >
+                                <motion.div
+                                    className='experience-row'
+                                    variants={rowShiftVariants}
                                 >
-                                    <DownloadIcon
-                                        isHovered={isHeaderHovered}
-                                        controls={controls}
-                                        stroke='rgb(210, 210, 210)'
-                                        width={23}
-                                        height={23}
-                                    />
-                                    Certificate
-                                </motion.a>
-                            )}
+                                    <p className='time'>{time}</p>
+                                    <p className='job-title'>{jobTitle}</p>
+                                    <p className='company-name'>{company}</p>
+                                    {certificate && (
+                                        <motion.a
+                                            className='download_button'
+                                            href={href}
+                                            download={fileName}
+                                            target='_blank'
+                                            rel='noopener noreferrer'
+                                            onMouseEnter={() =>
+                                                setIsHeaderHovered(true)
+                                            }
+                                            onMouseLeave={() =>
+                                                setIsHeaderHovered(false)
+                                            }
+                                            onFocus={() =>
+                                                setIsHeaderHovered(true)
+                                            }
+                                            onBlur={() =>
+                                                setIsHeaderHovered(false)
+                                            }
+                                            whileHover={{ x: 2 }}
+                                            whileTap={{ scale: 0.975 }}
+                                            transition={{
+                                                duration: 0.26,
+                                                ease: hoverEase,
+                                            }}
+                                        >
+                                            <DownloadIcon
+                                                isHovered={isHeaderHovered}
+                                                controls={controls}
+                                                stroke='rgb(210, 210, 210)'
+                                                width={23}
+                                                height={23}
+                                            />
+                                            Certificate
+                                        </motion.a>
+                                    )}
+                                </motion.div>
+                            </motion.div>
                         </motion.div>
                     )
                 )}

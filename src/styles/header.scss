@@ -68,11 +68,6 @@ header {
                 color: rgb(50, 50, 50);
                 color: #FFF;
                 transform: translateY(-2px);
-                &::after {
-                    transform: translate(-50%, -50%) scale(1);
-                    //background-color: rgb(30, 30, 30);
-                    background-color: #FFF;
-                }
             }
         }
     }

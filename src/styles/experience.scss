@@ -28,12 +28,20 @@
         align-items: center;
         width: 100%;
         .experience-item {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
+            display: block;
             margin-bottom: 1.5rem;
             padding: 0.5rem 0;
             width: 100%;
+            .experience-hover-area {
+                width: 80%;
+            }
+            .experience-row {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                width: 125%;
+                pointer-events: none;
+            }
             &:nth-of-type(2) {
                 .company-name {
                     color: rgb(102, 0, 156);
@@ -79,6 +87,7 @@
                 font-weight: 500;
                 line-height: 1.4;
                 user-select: none;
+                pointer-events: auto;
             }
             .time {
                 color: rgb(80, 80, 80);
@@ -111,6 +120,7 @@
                 justify-content: center;
                 align-items: center;
                 user-select: none;
+                pointer-events: auto;
                 transition: .3s ease;
                 &:hover {
                     color: rgb(225, 225, 225);
@@ -173,9 +183,15 @@
             font-size: 19px;
         }
         .experience-container .experience-item {
-            flex-direction: column-reverse;
-            align-items: center;
             margin-bottom: 0.75rem;
+            .experience-hover-area {
+                width: 100%;
+            }
+            .experience-row {
+                width: 100%;
+                flex-direction: column-reverse;
+                align-items: center;
+            }
             .time {
                 width: 100%;
                 text-align: center;

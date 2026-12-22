@@ -267,12 +267,13 @@
                 overflow: hidden;
                 position: relative;
                 width: 100%;
-                min-height: 390px;
+                min-height: 400px;
                 //background: linear-gradient(0deg, rgba(2, 0, 36, 1) 0%, rgb(3, 3, 88) 37.5%, rgb(18, 168, 198) 100%);
                 background-color: rgba(11, 11, 11, 0.5);
                 backdrop-filter: blur(15px);
                 border-radius: 28px;
-                border: 3px solid #FFF;
+                border: 3px solid rgba(0, 0, 125, 0.3);
+                //outline: 3px solid #FFF;
                 box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
                 .aboutCard_avatarImage {
                     object-fit: cover;
@@ -316,7 +317,7 @@
                 gap: 0.625rem;
             }
             .aboutCard--stat {
-                border: 1px solid rgba(121, 165, 255, 0.25);
+                border: 2px solid rgba(0, 50, 255, 0.25);
                 border-radius: 16px;
                 flex: 1;
                 min-width: 0;
@@ -348,12 +349,12 @@
                     text-wrap: balance;
                     font-weight: 600;
                     text-transform: uppercase;
-                    letter-spacing: 0.125em;
+                    letter-spacing: 0.1em;
                 }
             }
             .aboutCard--accent {
                 background: linear-gradient(160deg, rgba(8, 50, 160, 0.96) 0%, rgba(6, 38, 124, 0.95) 54%, rgba(3, 24, 85, 0.96) 100%);
-                border-color: rgba(121, 165, 255, 0.4);
+                border-color: rgba(0, 160, 255, 0.375);
             }
         }
     }
