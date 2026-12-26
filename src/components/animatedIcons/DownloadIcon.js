@@ -10,6 +10,7 @@ const DownloadIcon = ({
     stroke = '#000',
     controls,
     isHovered,
+    containerStyle,
     ...props
 }) => {
     useEffect(() => {
@@ -29,6 +30,7 @@ const DownloadIcon = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                ...containerStyle,
             }}
         >
             <svg

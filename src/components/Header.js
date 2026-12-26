@@ -1,49 +1,98 @@
-import React, { useCallback, useState } from 'react';
-import { CodeIcon } from './animatedIcons/CodeIcon';
+import Image from 'next/image';
 import Link from 'next/link';
+import { FiArrowRight, FiCode, FiLayers, FiUsers, FiZap } from 'react-icons/fi';
 
-function Navbar({ activeSection }) {
-    const [isHeaderHovered, setIsHeaderHovered] = useState(false);
+const strengths = [
+    {
+        id: 'development',
+        icon: FiCode,
+        title: 'React & Next.js',
+        detail: 'Modern web apps',
+    },
+    {
+        id: 'design',
+        icon: FiLayers,
+        title: 'UI / UX',
+        detail: 'Clear & functional',
+    },
+    {
+        id: 'performance',
+        icon: FiZap,
+        title: 'Performance',
+        detail: 'Fast & optimized',
+    },
+    {
+        id: 'collaboration',
+        icon: FiUsers,
+        title: 'Collaboration',
+        detail: 'Team-oriented',
+    },
+];
 
-    const linksData = [
-        { name: 'Projects' },
-        { name: 'Experience' },
-        { name: 'Technologies' },
-        { name: 'About' },
-        { name: 'Contact' },
-    ];
-
-    const handleClick = useCallback((e, sectionId) => {
-        e.preventDefault();
-        const element = document.getElementById(sectionId);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    }, []);
-
+function Header() {
     return (
-        <header
-            onMouseEnter={() => setIsHeaderHovered(true)}
-            onMouseMove={() => setIsHeaderHovered(true)}
-            onMouseLeave={() => setIsHeaderHovered(false)}
-        >
-            <CodeIcon isHovered={isHeaderHovered} />
-            <nav>
-                {linksData.map(({ name }, index) => (
-                    <Link
-                        key={index}
-                        href={`#${name}`}
-                        onClick={(e) => handleClick(e, name)}
-                        className={
-                            activeSection === name ? 'active link' : 'link'
-                        }
-                    >
-                        {name}
-                    </Link>
-                ))}
-            </nav>
-        </header>
+        <section className="header-section" id="Home" aria-labelledby="header-title">
+            <div className="header-inner">
+                <div className="header-visual" aria-hidden="true">
+                    <div className="header-shape" />
+                    <Image
+                        className="header-portrait"
+                        src="/testAv.png"
+                        alt="Hubert Łepski"
+                        fill
+                        sizes="(max-width: 860px) 90vw, 52vw"
+                        preload
+                    />
+                </div>
+
+                <div className="header-copy">
+                    <p className="header-eyebrow">
+                        <strong>HUBERT ŁEPSKI</strong>
+                        <span aria-hidden="true"> / </span>
+                        <span>REACT · NEXT.JS</span>
+                    </p>
+
+                    <h1 className="header-title" id="header-title">
+                        <span className="header-title-line">
+                            <span>Frontend</span> <span>Developer</span>
+                        </span>{' '}
+                        <span className="header-title-line">
+                            crafting <mark>digital</mark>
+                        </span>{' '}
+                        <span className="header-title-line">
+                            <mark>experiences.</mark>
+                        </span>
+                    </h1>
+
+                    <p className="header-description">
+                        I build modern, performant and user-focused web applications with React and
+                        Next.js, turning ideas into polished, real products.
+                    </p>
+
+                    <div className="header-actions">
+                        <Link className="header-availability" href="#Contact">
+                            <span aria-hidden="true" />
+                            Available for new projects
+                        </Link>
+                        <Link className="header-work" href="#Projects">
+                            View selected work
+                            <FiArrowRight className="header-work-icon" aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    <ul className="header-strengths" aria-label="What I do">
+                        {strengths.map(({ id, icon: Icon, title, detail }) => (
+                            <li className="header-strength" key={id}>
+                                <Icon className="header-strength-icon" aria-hidden="true" />
+                                <strong>{title}</strong>
+                                <span>{detail}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </section>
     );
 }
 
-export default Navbar;
+export default Header;

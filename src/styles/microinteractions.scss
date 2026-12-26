@@ -1,4 +1,5 @@
-.navbar {
+.navbar-subpage {
+    font-family: var(--font-onest), sans-serif;
     position: fixed;
     z-index: 10000;
     top: 2rem;
@@ -88,6 +89,7 @@
     width: 90%;
     padding: 15vh 0 27.5vh;
     margin: 0 auto;
+    font-family: var(--font-onest), sans-serif;
     * {
         &::selection {
             background-color: rgb(8, 31, 202);
@@ -191,7 +193,7 @@
                 }
             }
             p {
-                font-family: var(--font-inter);
+                font-family: var(--font-inter), sans-serif;
                 font-size: 18px;
                 line-height: 1.625;
                 color: rgb(100, 100, 100);
@@ -250,7 +252,7 @@
 
 .copyright {
     display: block;
-    font-family: var(--font-inter);
+    font-family: var(--font-inter), sans-serif;
     font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.02em;

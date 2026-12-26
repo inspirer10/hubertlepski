@@ -15,6 +15,7 @@ const CodeIcon = ({
     strokeWidth = 2,
     stroke = '#FFF',
     isHovered,
+    containerStyle,
     ...props
 }) => {
     const controls = useAnimation();
@@ -37,6 +38,7 @@ const CodeIcon = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginRight: '1.5rem',
+                ...containerStyle,
             }}
         >
             <svg

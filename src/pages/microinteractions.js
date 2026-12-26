@@ -48,7 +48,7 @@ function Microinteractions() {
                 />
             </Head>
 
-            <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+            <nav className={`navbar-subpage ${isScrolled ? 'scrolled' : ''}`}>
                 <ul>
                     <Link className='link' href='#whatAre'>
                         Czym są

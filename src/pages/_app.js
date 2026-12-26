@@ -1,5 +1,6 @@
 import '@/styles/globals.scss';
 import '@/styles/initialLoading.scss';
+import '@/styles/headerOLD.scss';
 import '@/styles/header.scss';
 import '@/styles/introduction.scss';
 import '@/styles/projectsSlider.scss';

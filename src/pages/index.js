@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import Introduction from '@/components/Introduction';
+import Header from '@/components/Header';
 import About from '@/components/About';
 import RecentPhotos from '@/components/RecentPhotos';
 import Technologies from '@/components/Technologies';
@@ -15,7 +15,7 @@ import Footer from '@/components/Footer';
 
 //* LENIS
 import Lenis from 'lenis';
-import Navbar from '@/components/Header';
+import Navbar from '@/components/Navbar';
 
 export default function Home() {
     const [isLoading, setIsLoading] = useState(true);
@@ -48,25 +48,19 @@ export default function Home() {
                 <>
                     <Head>
                         <title>Hubert Łepski Web Developer</title>
-                        <meta
-                            name='description'
-                            content='Hubert Łepski Web Developer'
-                        />
-                        <meta
-                            name='viewport'
-                            content='width=device-width, initial-scale=1'
-                        />
-                        <link rel='icon' href='/favicon.ico' />
+                        <meta name="description" content="Hubert Łepski Web Developer" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1" />
+                        <link rel="icon" href="/favicon.ico" />
                     </Head>
-                    <AnimatePresence mode='wait'>
-                        {isLoading && <InitialLoading />}
+                    <AnimatePresence mode="wait">
+                        {/*isLoading && <InitialLoading />*/}
                     </AnimatePresence>
 
                     <Navbar activeSection={activeSection} />
 
-                    <Introduction />
+                    <Header />
 
-                    <ProjectSlider />
+                    {/* <ProjectSlider /> */}
                     <div ref={refs.projectsRef}>
                         <Projects />
                     </div>
