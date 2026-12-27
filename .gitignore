@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Unused image files with no references in the current source.
+/public/projects/xyntiumScroll.png
+/public/projects/thumbnails/food-master-thumbnail.png
+/public/projects/thumbnails/englishTutor-thumbnail.png
+/public/avatarNew.png
+
+# Project slider is currently not rendered on the site.
+/public/slider/
+
+
+# Local agent skills and instructions; not required by the deployed portfolio.
+/.agents/
